@@ -1,0 +1,19 @@
+/* One compact, keyboard-accessible page menu for every animation. */
+.site-menu{box-sizing:border-box;width:min(100%,680px);flex:none;margin:0 auto 14px;border:1px solid var(--edge,#56313e);border-radius:20px;background:var(--bg,#130b11);color:var(--paper,#ffe5ed);box-shadow:0 8px 28px #00000012;font-family:Arial,sans-serif;overflow:hidden;text-align:left}
+.site-menu summary{list-style:none;cursor:pointer;position:relative;display:grid;gap:5px;padding:15px 105px 15px 18px;min-height:70px}
+.site-menu summary::-webkit-details-marker{display:none}.menu-caption{font-size:10px;letter-spacing:.06em;color:var(--soft,#c293a5)}.menu-current{font-size:14px;font-weight:600;line-height:1.35}.menu-toggle{position:absolute;right:17px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--soft,#e1acba)}.menu-toggle b{display:inline-block;margin-left:4px;transition:transform .18s}.site-menu[open] .menu-toggle b{transform:rotate(180deg)}
+.site-menu .site-links{box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:auto;max-width:none;margin:0;padding:0 10px 10px;border:0;border-radius:0;background:none;overflow:visible}
+.site-menu .site-links a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 6px;margin:0;border:1px solid var(--edge,#432632);border-radius:11px;background:transparent;color:var(--soft,#dbacba);text-decoration:none;text-align:center;font:12px/1.35 Arial,sans-serif;white-space:normal;transition:background .16s,color .16s}
+.site-menu .site-links a:hover{background:var(--glow,#371723);color:var(--paper,#fff0f4)}.site-menu .site-links a[aria-current]{border-color:var(--ink,#d87793);background:var(--glow,#371723);color:var(--paper,#fff0f4);font-weight:700}
+.site-menu a:focus-visible,.site-menu summary:focus-visible{outline:2px solid var(--ink,#ff92b2);outline-offset:-4px}.controls{max-width:100%;gap:9px}.controls button,.controls .back{min-height:44px}
+@media(max-width:480px){.site-menu{margin-bottom:20px;border-radius:16px}.site-menu .site-links{grid-template-columns:repeat(2,minmax(0,1fr))}.site-menu .site-links a:last-child{grid-column:1/-1}.site-menu summary{padding-left:14px;padding-right:95px}.menu-toggle{right:13px}}
+@media(prefers-reduced-motion:reduce){.site-menu *{transition:none!important}}
+
+/* design-unify:start */
+.site-menu{border-radius:8px;font-family:'DM Sans',Arial,sans-serif;background:color-mix(in srgb,var(--bg,#130b11) 88%,transparent);backdrop-filter:blur(6px)}
+.site-menu summary{min-height:62px;padding-top:13px;padding-bottom:13px}
+.menu-caption{font:500 9px 'DM Sans',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.menu-current{font:400 20px/1.15 'Cormorant Garamond',Georgia,serif;letter-spacing:-.2px}
+.menu-toggle{font:500 11px 'DM Sans',Arial,sans-serif;letter-spacing:.04em}
+.site-menu .site-links a{border-radius:5px;font:500 11px/1.35 'DM Sans',Arial,sans-serif;letter-spacing:.02em}
+/* design-unify:end */
