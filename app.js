@@ -10,42 +10,52 @@
     return x - Math.floor(x);
   };
 
-  // --- 1. TAB NAVIGATION ---
+  // --- 1. ACCESSIBLE TAB NAVIGATION (WAI-ARIA Tabs with Arrow/Home/End keys) ---
   const tabButtons = $$('[role="tab"]');
   const panels = $$('[role="tabpanel"]');
 
-  function activateTab(name, updateHash) {
+  function activateTab(name, opts = {}) {
     if (!document.getElementById('panel-' + name)) name = 'biz';
     tabButtons.forEach((btn) => {
       const active = btn.dataset.tab === name;
       btn.setAttribute('aria-selected', String(active));
+      btn.tabIndex = active ? 0 : -1;
+      if (active && opts.focus) btn.focus();
     });
     panels.forEach((panel) => {
       panel.hidden = panel.id !== 'panel-' + name;
     });
-    if (updateHash) {
+    if (opts.updateHash) {
       history.replaceState(null, '', '#' + name);
       window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
     }
     if (name === 'biz') syncHeart();
   }
 
-  tabButtons.forEach((btn) => btn.addEventListener('click', () => activateTab(btn.dataset.tab, true)));
-  $$('[data-goto]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      activateTab(el.dataset.goto, true);
+  tabButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activateTab(btn.dataset.tab, { updateHash: true }));
+    btn.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = (idx + 1) % tabButtons.length;
+      else if (e.key === 'ArrowLeft') next = (idx - 1 + tabButtons.length) % tabButtons.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabButtons.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        activateTab(tabButtons[next].dataset.tab, { updateHash: true, focus: true });
+      }
     });
   });
 
-  const initialHash = location.hash.replace('#', '');
-  if (['biz', 'surprizler', 'kavanoz', 'oyun'].includes(initialHash)) {
-    activateTab(initialHash, false);
-  }
+  $$('[data-goto]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      activateTab(el.dataset.goto, { updateHash: true });
+    });
+  });
 
   // --- 2. LIVE RELATIONSHIP COUNTER (20 EYLÜL 2026) & MONTHLY PROGRESS ---
   const START_MS = new Date('2026-09-20T00:00:00+03:00').getTime();
-  const MONTHS_TR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 
   function updateTimers() {
     const now = new Date();
@@ -61,7 +71,6 @@
     $('#cnt-mins').textContent = String(mins).padStart(2, '0');
     $('#cnt-secs').textContent = String(secs).padStart(2, '0');
 
-    // Monthly anniversary progress (every 20th of the month)
     let prev = new Date(now.getFullYear(), now.getMonth(), 20);
     if (now < prev) prev = new Date(now.getFullYear(), now.getMonth() - 1, 20);
     const next = new Date(prev.getFullYear(), prev.getMonth() + 1, 20);
@@ -71,9 +80,8 @@
     const remHours = Math.floor((remMs % 86400000) / 3600000);
 
     const monthNumber = Math.max(1, (next.getFullYear() - 2026) * 12 + (next.getMonth() - 8));
-    $('#next-month-label').textContent = `20 ${MONTHS_TR[next.getMonth()]} · ${monthNumber}. ay`;
-    $('#monthly-countdown-title').textContent = `${monthNumber}. ayımıza ♡`;
-    $('#monthly-countdown').textContent = remDays > 0 ? `${remDays} gün ${remHours} saat kaldı` : `${remHours} saat kaldı ♡`;
+    $('#monthly-countdown-title').textContent = `${monthNumber}. ay dönümümüz`;
+    $('#monthly-countdown').textContent = remDays > 0 ? `${remDays} gün ${remHours} saat kaldı` : `${remHours} saat kaldı`;
     $('#monthly-progress').setAttribute('aria-valuenow', String(Math.round(pct)));
     $('#monthly-progress-fill').style.width = pct.toFixed(1) + '%';
   }
@@ -125,9 +133,9 @@
   function renderHeart() {
     if (!hctx) return;
     hctx.clearRect(0, 0, hW, hH);
-    const rgb = '234,167,188';
+    const rgb = '235,176,194';
     const scale = Math.min(hW * 0.41, hH * 0.40);
-    const cx = hW / 2, cy = hH * 0.49;
+    const cx = hW / 2, cy = hH * 0.50;
     const pulse = reduced.matches ? 1 : 1 + 0.018 * Math.sin(hClock * 1.7);
     const tilt = reduced.matches ? 0.1 : 0.13 * Math.sin(hClock * 0.32);
 
@@ -359,10 +367,10 @@
   function renderJar() {
     const count = jarSeen.length;
     const last = jarSeen[count - 1];
-    jarNum.textContent = count ? `not #${last + 1} / 30` : 'sana yazdım bebegim';
-    jarMsg.textContent = count ? jarNotes[last] : 'burda sana 30 tane not bıraktım askim, bi tanesini aç bakalım ♡';
+    jarNum.textContent = count ? `Not ${last + 1} / 30` : 'Sana yazdım bebegim';
+    jarMsg.textContent = count ? jarNotes[last] : 'Burda sana 30 tane not bıraktım askim, bi tanesini aç bakalım ♡';
     jarProg.textContent = `${count} / ${jarNotes.length} notu açtın`;
-    jarBtn.textContent = count === jarNotes.length ? 'baştan karıştır ♡' : count ? 'bi tane daha çek ♡' : 'bi not çek ♡';
+    jarBtn.textContent = count === jarNotes.length ? 'Baştan karıştır' : count ? 'Bi tane daha çek' : 'Bi not çek';
     jarEmpty.hidden = count > 0;
     jarCol.replaceChildren();
     jarSeen.forEach((idx) => {
@@ -387,25 +395,27 @@
     });
   }
 
-  // --- 7. MESSAGE CAPSULES (including 12 Aralık 2026 unlock!) ---
+  // --- 7. MESSAGE CAPSULES (including 12 Aralık 2026 unlock) ---
   $$('.capsule').forEach((card) => {
     const unlockStr = card.dataset.unlock;
     const btn = card.querySelector('.capsule-btn');
     const body = card.querySelector('.capsule-body');
     const status = card.querySelector('.capsule-status');
-    const icon = card.querySelector('.capsule-icon');
+    const lockIcon = card.querySelector('[data-icon-locked]');
+    const unlockIcon = card.querySelector('[data-icon-unlocked]');
 
     if (unlockStr) {
       const unlockAt = new Date(unlockStr + 'T00:00:00+03:00').getTime();
       const now = Date.now();
       if (now >= unlockAt) {
         btn.disabled = false;
-        btn.textContent = 'aç ♡';
-        icon.textContent = '🎂';
-        status.textContent = 'bugün senin günün, artık açabilirsin bebegimmm ♡';
+        btn.textContent = 'Kapsülü aç';
+        if (lockIcon) lockIcon.hidden = true;
+        if (unlockIcon) unlockIcon.hidden = false;
+        status.textContent = 'Bugün senin günün, artık açabilirsin bebegimmm ♡';
       } else {
         const remDays = Math.ceil((unlockAt - now) / 86400000);
-        status.textContent = `12 Aralık 2026'ya ${remDays} gün kaldı askim ♡`;
+        status.textContent = `12 Aralık 2026'ya ${remDays} gün kaldı.`;
       }
     }
 
@@ -413,7 +423,8 @@
       if (btn.disabled) return;
       const open = body.hidden;
       body.hidden = !open;
-      btn.textContent = open ? 'kapat' : 'aç ♡';
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Kapsülü kapat' : 'Kapsülü aç';
     });
   });
 
@@ -448,14 +459,14 @@
     clearInterval(moveTimer);
     heartBtn.hidden = true;
     placeholder.hidden = false;
-    startBtn.textContent = 'tekrar oyna ♡';
+    startBtn.textContent = 'Tekrar oyna';
     if (score > best) {
       best = score;
       bestEl.textContent = String(best);
       try { localStorage.setItem(BEST_KEY, String(best)); } catch (_) {}
-      resultEl.textContent = `yeni rekor: ${score} kalp! helal olsun bebegimmm ♡`;
+      resultEl.textContent = `Yeni rekor: ${score} kalp ♡`;
     } else {
-      resultEl.textContent = score >= 15 ? `${score} kalp yakaladın, çok iyisin askim ♡` : `${score} kalp yakaladın, bi daha dene bakalım ♡`;
+      resultEl.textContent = score >= 15 ? `${score} kalp yakaladın, çok iyisin askim ♡` : `${score} kalp yakaladın, bi daha dene bakalım.`;
     }
   }
 
@@ -471,7 +482,7 @@
       resultEl.textContent = '';
       placeholder.hidden = true;
       heartBtn.hidden = false;
-      startBtn.textContent = 'oynanıyor...';
+      startBtn.textContent = 'Oynanıyor...';
       placeHeart();
       moveTimer = setInterval(placeHeart, 1100);
       gameTimer = setInterval(() => {
@@ -497,7 +508,14 @@
     revealEnd.addEventListener('click', () => {
       const show = endMsg.hidden;
       endMsg.hidden = !show;
-      revealEnd.textContent = show ? 'gizle' : 'son bi şey var ♡';
+      revealEnd.setAttribute('aria-expanded', String(show));
+      revealEnd.textContent = show ? 'Gizle' : 'Son bi şey var';
     });
+  }
+
+  // Apply initial hash route after all state & canvas variables are initialized
+  const initialHash = location.hash.replace('#', '');
+  if (['biz', 'surprizler', 'kavanoz', 'oyun'].includes(initialHash)) {
+    activateTab(initialHash);
   }
 })();
