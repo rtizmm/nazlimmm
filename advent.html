@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090509">
+<title>Üç Sürprizli Kalp Kutusu ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./scenes.css?v=clean1">
+<style>
+  body[data-scene="advent"]{--ink:#ff627d;--soft:#f4b2c4;--edge:#583042;--glow:#2a0c18}
+  body[data-scene="advent"] .scene{width:min(94vw,760px,68svh);aspect-ratio:800/728;background:#000;border:1px solid color-mix(in srgb,var(--edge) 70%,transparent);border-radius:12px;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.65)}
+  body[data-scene="advent"] canvas{cursor:pointer}
+</style>
+<script src="./advent-calendar.js?v=advent1" defer></script>
+<script src="./scene-audio.js?v=secondmonth4" defer></script>
+<link rel="stylesheet" href="./navigation.css?v=design1">
+</head>
+<body data-scene="advent" class="clean-scene">
+<main>
+  <details class="site-menu">
+    <summary>
+      <span class="menu-caption">♡ Bizim küçük dünyamız</span>
+      <span class="menu-current">Üç sürprizli kalp</span>
+      <span class="menu-toggle">Sayfalar <b aria-hidden="true">⌄</b></span>
+    </summary>
+    <nav class="site-links" aria-label="Bütün sayfalar">
+      <a href="./index.html">Ana sayfa</a>
+      <a href="./index.html#evren">Kalp atölyesi</a>
+      <a href="./advent.html" aria-current="page">Üç sürprizli kalp</a>
+      <a href="./yazilardan-kalp.html">Yazılardan kalp</a>
+      <a href="./boncuk.html">Boncuk kalp</a>
+      <a href="./cicek.html">Işık çiçeği</a>
+      <a href="./sevgi.html">Sevgi halkaları</a>
+      <a href="./yildiz.html">Yıldız kalbi</a>
+      <a href="./spiral.html">Sevgi spirali</a>
+      <a href="./renkli-yildiz.html">Yıldız spirali</a>
+      <a href="./gul.html">Sana bir çiçek</a>
+      <a href="./zambak.html">Sana zambaklar</a>
+      <a href="./yuzuk.html">Sonsuz bir söz</a>
+      <a href="./buket.html">Renkli buket</a>
+      <a href="./lilium.html">Lilium Orientalis</a>
+      <a href="./mektup.html">Sana bir mektup</a>
+    </nav>
+  </details>
+
+  <div class="scene">
+    <canvas id="art" width="800" height="728" role="img" aria-label="Üç bölmesi açılan 3D kalp advent takvimi: 19 dilde seni seviyorum kalbi, alevler içinden doğan kırmızı gül ve kalpli gümüş madalyon">Tarayıcın animasyonu desteklemiyor.</canvas>
+  </div>
+
+  <p class="hint">Kutuya veya 1 · 2 · 3 numaralı bölmelere tıklayarak sürprizleri açabilirsin ♡</p>
+
+  <div class="controls">
+    <a class="back" href="./index.html">← Ana sayfa</a>
+    <button id="replay" type="button">↻ Yeniden oynat</button>
+    <button id="motion" type="button" aria-pressed="false">♡ Durdur</button>
+  </div>
+</main>
+</body>
+</html>

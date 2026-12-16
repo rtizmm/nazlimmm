@@ -353,6 +353,7 @@ main { flex: 1; padding-block: var(--space-6) var(--space-7); }
 }
 .card-art svg[data-preview] { width: 100%; height: 100%; }
 .art-ring { background: radial-gradient(ellipse at 50% 55%, rgba(86, 28, 54, 0.46), #120d13 78%); }
+.art-advent { background: radial-gradient(ellipse at 50% 52%, rgba(92, 22, 34, 0.52), #0f090d 78%); }
 .art-lilies { background: radial-gradient(ellipse at 50% 62%, rgba(62, 30, 48, 0.44), #121511 78%); }
 .art-bouquet { background: radial-gradient(ellipse at 50% 60%, rgba(62, 26, 58, 0.40), #0f0e15 78%); }
 .art-lilium { background: radial-gradient(ellipse at 50% 55%, rgba(64, 24, 48, 0.42), #0d120e 78%); }

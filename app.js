@@ -307,6 +307,28 @@
         svg.append(svgNode('circle', { cx: fx, cy: fy, r: 1.8, fill: '#e8964e' }));
       });
       svg.append(svgNode('ellipse', { cx: 160, cy: 38, rx: 4.5, ry: 9, fill: 'rgba(235,112,164,.55)', stroke: '#a4de88', 'stroke-width': 0.8 }));
+    } else if (type === 'advent') {
+      // Twinkling background stars
+      [[64, 38], [86, 138], [254, 42], [238, 146], [52, 92], [268, 96]].forEach(([sx, sy], i) => {
+        svg.append(svgNode('text', { x: sx, y: sy, fill: i % 2 ? 'rgba(255,255,255,.55)' : 'rgba(255,220,232,.4)', 'font-size': i % 2 ? 9 : 7, 'font-family': 'monospace', 'text-anchor': 'middle' }, i % 2 ? '+' : '.'));
+      });
+      // Outer crimson heart box
+      const heartPts = Array.from({ length: 120 }, (_, i) => {
+        const p = heartPt((i / 120) * TAU);
+        return (160 + p.x * 62).toFixed(2) + ',' + (94 + p.y * 56).toFixed(2);
+      });
+      svg.append(svgNode('polygon', { points: heartPts.join(' '), fill: 'rgba(180,32,28,.22)', stroke: '#f8422c', 'stroke-width': 2.2 }));
+      // Open 3D wing hints on left & right
+      svg.append(svgNode('path', { d: 'M102,68 L76,56 L76,126 L102,116', fill: 'rgba(168,34,26,.28)', stroke: 'rgba(244,218,178,.55)', 'stroke-width': 1.1 }));
+      svg.append(svgNode('path', { d: 'M218,68 L244,56 L244,126 L218,116', fill: 'rgba(168,34,26,.28)', stroke: 'rgba(244,218,178,.55)', 'stroke-width': 1.1 }));
+      // 3 colored compartments (1: Cobalt, 2: Indigo, 3: Mint Emerald)
+      svg.append(svgNode('path', { d: 'M116,66 Q134,54 156,74 L156,95 L114,95 Z', fill: 'rgba(54,134,255,.42)', stroke: '#62c4ff', 'stroke-width': 1 }));
+      svg.append(svgNode('path', { d: 'M164,74 Q186,54 204,66 L206,95 L164,95 Z', fill: 'rgba(78,86,238,.42)', stroke: '#868cff', 'stroke-width': 1 }));
+      svg.append(svgNode('path', { d: 'M118,101 L202,101 Q192,130 160,148 Q128,130 118,101 Z', fill: 'rgba(46,204,136,.38)', stroke: '#72ffc2', 'stroke-width': 1 }));
+      // Compartment numbers
+      svg.append(svgNode('text', { x: 136, y: 88, fill: '#ffe252', 'font-size': 15, 'font-weight': 'bold', 'font-family': 'monospace', 'text-anchor': 'middle' }, '1'));
+      svg.append(svgNode('text', { x: 184, y: 88, fill: '#ff4e38', 'font-size': 15, 'font-weight': 'bold', 'font-family': 'monospace', 'text-anchor': 'middle' }, '2'));
+      svg.append(svgNode('text', { x: 160, y: 127, fill: '#ffe252', 'font-size': 16, 'font-weight': 'bold', 'font-family': 'monospace', 'text-anchor': 'middle' }, '3'));
     } else {
       for (let i = 0; i < 42; i++) {
         const pts = Array.from({ length: 6 }, (_, j) => { const t = (j * 4 * Math.PI) / 5 + i * 0.03, r = 18 + i * 1.4; return { x: 160 + Math.cos(t) * r, y: 95 + Math.sin(t) * r }; });
