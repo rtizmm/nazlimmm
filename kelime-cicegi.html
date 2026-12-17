@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090509">
+<title>117 dilde bir gül ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./scenes.css?v=clean1">
+<style>
+  body[data-scene="kelime-cicegi"]{--ink:#ff6b8b;--soft:#f3b5c7;--edge:#5a2d41;--glow:#280b18}
+  body[data-scene="kelime-cicegi"] .scene{
+    width:min(96vw,960px);
+    height:min(70svh,640px);
+    aspect-ratio:auto;
+    background:#000;
+    border:1px solid color-mix(in srgb,var(--edge) 70%,transparent);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 24px 64px rgba(0,0,0,.7);
+  }
+  body[data-scene="kelime-cicegi"] iframe{
+    display:block;
+    width:100%;
+    height:100%;
+    border:0;
+    background:#000;
+  }
+</style>
+<script src="./scene-audio.js?v=secondmonth4" defer></script>
+<link rel="stylesheet" href="./navigation.css?v=design1">
+</head>
+<body data-scene="kelime-cicegi" class="clean-scene">
+<main>
+  <details class="site-menu">
+    <summary>
+      <span class="menu-caption">♡ Bizim küçük dünyamız</span>
+      <span class="menu-current">117 dilde bir gül</span>
+      <span class="menu-toggle">Sayfalar <b aria-hidden="true">⌄</b></span>
+    </summary>
+    <nav class="site-links" aria-label="Bütün sayfalar">
+      <a href="./index.html">Ana sayfa</a>
+      <a href="./index.html#evren">Kalp atölyesi</a>
+      <a href="./yazilardan-kalp.html">Yazılardan kalp</a>
+      <a href="./boncuk.html">Boncuk kalp</a>
+      <a href="./cicek.html">Işık çiçeği</a>
+      <a href="./sevgi.html">Sevgi halkaları</a>
+      <a href="./yildiz.html">Yıldız kalbi</a>
+      <a href="./spiral.html">Sevgi spirali</a>
+      <a href="./renkli-yildiz.html">Yıldız spirali</a>
+      <a href="./gul.html">Sana bir çiçek</a>
+      <a href="./zambak.html">Sana zambaklar</a>
+      <a href="./yuzuk.html">Sonsuz bir söz</a>
+      <a href="./buket.html">Renkli buket</a>
+      <a href="./lilium.html">Lilium Orientalis</a>
+      <a href="./mektup.html">Sana bir mektup</a>
+      <a href="./advent.html">askım rplemıssınnn</a>
+      <a href="./kelime-cicegi.html" aria-current="page">117 dilde bir gül</a>
+    </nav>
+  </details>
+
+  <div class="scene" id="stage-wrap">
+    <iframe
+      id="flower-frame"
+      src="./love-flower-embed.html"
+      title="117 dilde seni seviyorum sözlerinden açan 3D gül"
+      allow="fullscreen"
+    ></iframe>
+  </div>
+
+  <p class="hint">Açıldıktan sonra sürükleyip döndürebilir, yakınlaştırabilirsin ♡</p>
+
+  <div class="controls">
+    <a class="back" href="./index.html">← Ana sayfa</a>
+    <button id="replay" type="button">↻ Yeniden oynat</button>
+    <button id="fullscreen" type="button">⛶ Tam ekran</button>
+  </div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const frame = document.getElementById('flower-frame');
+  const wrap = document.getElementById('stage-wrap');
+  const replayBtn = document.getElementById('replay');
+  const fsBtn = document.getElementById('fullscreen');
+
+  if (replayBtn && frame) {
+    replayBtn.addEventListener('click', () => {
+      try {
+        const w = frame.contentWindow;
+        if (w) {
+          w.dispatchEvent(new KeyboardEvent('keydown', { key: 'r', code: 'KeyR', bubbles: true }));
+          return;
+        }
+      } catch (_) {}
+      frame.src = frame.src;
+    });
+  }
+
+  if (fsBtn && wrap) {
+    fsBtn.addEventListener('click', () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (wrap.requestFullscreen) {
+        wrap.requestFullscreen().catch(() => {});
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

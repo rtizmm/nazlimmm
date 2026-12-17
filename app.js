@@ -329,6 +329,42 @@
       svg.append(svgNode('text', { x: 136, y: 88, fill: '#ffe252', 'font-size': 15, 'font-weight': 'bold', 'font-family': 'monospace', 'text-anchor': 'middle' }, '1'));
       svg.append(svgNode('text', { x: 184, y: 88, fill: '#ff4e38', 'font-size': 15, 'font-weight': 'bold', 'font-family': 'monospace', 'text-anchor': 'middle' }, '2'));
       svg.append(svgNode('text', { x: 160, y: 127, fill: '#ffe252', 'font-size': 16, 'font-weight': 'bold', 'font-family': 'monospace', 'text-anchor': 'middle' }, '3'));
+    } else if (type === 'loveflower') {
+      // Glossy mirror line & soft reflection glow
+      svg.append(svgNode('ellipse', { cx: 160, cy: 158, rx: 66, ry: 9, fill: 'rgba(255,90,130,.12)' }));
+      svg.append(svgNode('line', { x1: 68, y1: 158, x2: 252, y2: 158, stroke: 'rgba(255,160,190,.16)', 'stroke-width': 0.8 }));
+      // Stem & leaves
+      svg.append(svgNode('path', { d: 'M160,104 Q157,130 160,156', fill: 'none', stroke: '#6bbf8a', 'stroke-width': 1.8, 'stroke-dasharray': '3 1.5' }));
+      svg.append(svgNode('path', { d: 'M159,134 Q138,125 128,136 Q142,143 159,138', fill: 'rgba(92,190,130,.22)', stroke: '#7cd49c', 'stroke-width': 0.9 }));
+      svg.append(svgNode('path', { d: 'M160,126 Q182,116 193,128 Q178,136 160,131', fill: 'rgba(92,190,130,.22)', stroke: '#7cd49c', 'stroke-width': 0.9 }));
+      // Layered peony-rose typographic petals
+      for (let layer = 3; layer >= 0; layer--) {
+        const count = 6 + layer * 2;
+        const r = 14 + layer * 10.5;
+        for (let i = 0; i < count; i++) {
+          const a = (i / count) * TAU + layer * 0.42;
+          const px = 160 + Math.cos(a) * r * 1.08;
+          const py = 74 + Math.sin(a) * r * 0.82;
+          const rx = 11 + layer * 2.5;
+          const ry = 7.5 + layer * 1.8;
+          const deg = ((a * 180) / Math.PI + 90).toFixed(1);
+          svg.append(svgNode('ellipse', {
+            cx: px.toFixed(1),
+            cy: py.toFixed(1),
+            rx: rx.toFixed(1),
+            ry: ry.toFixed(1),
+            transform: `rotate(${deg} ${px.toFixed(1)} ${py.toFixed(1)})`,
+            fill: `rgba(${220 + layer * 8},${62 + layer * 14},${104 + layer * 12},${0.26 - layer * 0.03})`,
+            stroke: layer === 0 ? '#ffd0dc' : `rgba(255,${128 + layer * 18},${166 + layer * 14},${0.68 - layer * 0.1})`,
+            'stroke-width': 0.8,
+            'stroke-dasharray': layer > 0 ? '2.5 1.4' : 'none',
+          }));
+        }
+      }
+      // Subtle floating light motes
+      [[102, 46], [220, 52], [94, 108], [228, 104], [126, 30], [198, 34]].forEach(([mx, my], i) => {
+        svg.append(svgNode('circle', { cx: mx, cy: my, r: i % 2 ? 1.4 : 1, fill: i % 2 ? '#ffd2df' : '#ff8fb0', opacity: 0.7 }));
+      });
     } else {
       for (let i = 0; i < 42; i++) {
         const pts = Array.from({ length: 6 }, (_, j) => { const t = (j * 4 * Math.PI) / 5 + i * 0.03, r = 18 + i * 1.4; return { x: 160 + Math.cos(t) * r, y: 95 + Math.sin(t) * r }; });
